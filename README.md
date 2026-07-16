@@ -1,4 +1,4 @@
-# Neural PredPlan — Multi-Modal Vehicle Trajectory Prediction
+# Neural PredPlan - Multi-Modal Vehicle Trajectory Prediction
 
 ![Python](https://img.shields.io/badge/python-3.12-blue.svg)
 ![Poetry](https://img.shields.io/badge/dependency-poetry-purple)
@@ -11,7 +11,7 @@ A deep learning system for predicting the future motion of two interacting vehic
 
 Given **20 timesteps** of historical (x, y) positions for two vehicles (80 values total: x1, y1, x2, y2), predict the next **40 timesteps** of motion for both vehicles simultaneously.
 
-The model outputs 3 candidate futures (modes), sorted by predicted confidence — mode 0 is always the highest-confidence prediction.
+The model outputs 3 candidate futures (modes), sorted by predicted confidence - mode 0 is always the highest-confidence prediction.
 
 ---
 
@@ -26,11 +26,11 @@ The model outputs 3 candidate futures (modes), sorted by predicted confidence �
 | `MLPBaseline` | Shared MLP encoder with separate regression and classification heads |
 | `FinalModel` | Physics-informed 3-stage interaction model (main model) |
 
-### FinalModel — 3-Stage Architecture
+### FinalModel - 3-Stage Architecture
 
-1. **Stage 1 — Per-Vehicle Encoding**: Separate encoders for each car's relative history + physics features (cosine/sine of heading, speed)
-2. **Stage 2 — Interaction Layer**: Combines both car embeddings (128-dim joint representation) to model vehicle interactions
-3. **Stage 3 — Multi-Modal Output**: 3 trajectory heads (one per mode) + a confidence classification head
+1. **Stage 1 - Per-Vehicle Encoding**: Separate encoders for each car's relative history + physics features (cosine/sine of heading, speed)
+2. **Stage 2 - Interaction Layer**: Combines both car embeddings (128-dim joint representation) to model vehicle interactions
+3. **Stage 3 - Multi-Modal Output**: 3 trajectory heads (one per mode) + a confidence classification head
 
 **Key design decisions:**
 - **Physics-informed**: Extracts heading direction and speed from velocity vectors; the model learns which physics features to trust
@@ -51,7 +51,7 @@ predplan/
 │   │   └── my_model_final.py     # FinalModel: physics-informed 3-stage architecture
 │   └── utils/
 │       ├── data_loading.py       # TrajectoryDataset (PyTorch Dataset)
-│       └── evaluation.py         # PredictionSaver — saves predictions to JSON
+│       └── evaluation.py         # PredictionSaver - saves predictions to JSON
 │
 ├── scripts/
 │   ├── train_mlp.py              # Train MLPBaseline (5000 epochs)
@@ -124,7 +124,7 @@ source .venv/bin/activate
 
 To exit: `deactivate`
 
-**Troubleshooting — wrong Python version:**
+**Troubleshooting - wrong Python version:**
 ```bash
 poetry env use "C:\Users\YourUser\.pyenv\pyenv-win\versions\3.12.0\python.exe"
 ```
@@ -162,8 +162,8 @@ poetry run python scripts/evaluate.py --preds predictions/my_model_final_predict
 ```
 
 Reports two metrics:
-- **ADE@0** — Average Displacement Error of mode 0 (highest-confidence), averaged across both cars
-- **minADE3** — Minimum ADE across all 3 modes (oracle metric)
+- **ADE@0** - Average Displacement Error of mode 0 (highest-confidence), averaged across both cars
+- **minADE3** - Minimum ADE across all 3 modes (oracle metric)
 
 ### Visualize
 
@@ -178,7 +178,7 @@ poetry run python scripts/vis_predictions.py \
     --limit 50
 ```
 
-Color scheme — **Car 1**: dark blue past → cyan/dodgerblue/deepskyblue modes · **Car 2**: dark red past → orange/darkorange/gold modes
+Color scheme - **Car 1**: dark blue past → cyan/dodgerblue/deepskyblue modes · **Car 2**: dark red past → orange/darkorange/gold modes
 
 ---
 
@@ -195,11 +195,11 @@ Color scheme — **Car 1**: dark blue past → cyan/dodgerblue/deepskyblue modes
 | Optimizer | Adam |
 | LR schedule | Cosine annealing |
 
-**Loss function — 4 components:**
+**Loss function - 4 components:**
 1. Regression (MSE) on the best mode (Winner-Takes-All)
 2. Mode-0 auxiliary loss (keeps the top mode strong)
 3. Classification cross-entropy (weight 2×)
-4. Smoothness regularization — penalizes acceleration (weight 0.1)
+4. Smoothness regularization - penalizes acceleration (weight 0.1)
 
 Car 1 is weighted 2× vs Car 2 during loss computation to prevent Car 2's higher predictability from dominating mode selection.
 
@@ -216,9 +216,9 @@ Car 1 is weighted 2× vs Car 2 during loss computation to prevent Car 2's higher
 
 ## Data Format
 
-**Input** `pos_*_X.npy`: shape `(N, 20, 4)` — 20 past timesteps, columns `[x1, y1, x2, y2]`
+**Input** `pos_*_X.npy`: shape `(N, 20, 4)` - 20 past timesteps, columns `[x1, y1, x2, y2]`
 
-**Target** `pos_*_y.npy`: shape `(N, 40, 4)` — 40 future timesteps, columns `[x1, y1, x2, y2]`
+**Target** `pos_*_y.npy`: shape `(N, 40, 4)` - 40 future timesteps, columns `[x1, y1, x2, y2]`
 
 **Prediction JSON** format:
 ```json
