@@ -1,0 +1,35 @@
+[project]
+name = "predplan"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "look-andreas",email = "andreas.look@hs-coburg.de"}
+]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "matplotlib (>=3.10.8,<4.0.0)",
+    "ipykernel (>=7.2.0,<8.0.0)",
+    "pandas (>=3.0.2,<4.0.0)",
+    "isort (>=8.0.1,<9.0.0)",
+    "ruff (>=0.15.9,<0.16.0)",
+    "torch (>=2.11.0,<3.0.0)",
+    "tqdm (>=4.67.3,<5.0.0)",
+    "scipy (>=1.17.1,<2.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+package-mode = true
+packages = [{include = "src"}]
+[dependency-groups]
+dev = [
+    "pre-commit (>=4.5.1,<5.0.0)",
+    "pytest (>=9.0.3,<10.0.0)"
+]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
